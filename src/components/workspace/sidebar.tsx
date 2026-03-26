@@ -35,6 +35,12 @@ const iconMap = {
   Team: ShieldCheck,
 };
 
+const workspaceStats = [
+  { label: "Automations", value: "124" },
+  { label: "Pods", value: "8" },
+  { label: "Uptime", value: "99%" },
+];
+
 export function WorkspaceSidebar({
   className,
   onNavigate,
@@ -129,19 +135,18 @@ export function WorkspaceSidebar({
           </div>
           <Badge variant="accent">+12 seats</Badge>
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] uppercase tracking-[0.18em] text-white/70">
-          <div className="rounded-[16px] border border-white/10 bg-white/6 p-2">
-            <p className="text-base font-bold text-white">124</p>
-            Automations
-          </div>
-          <div className="rounded-[16px] border border-white/10 bg-white/6 p-2">
-            <p className="text-base font-bold text-white">8</p>
-            Pods
-          </div>
-          <div className="rounded-[16px] border border-white/10 bg-white/6 p-2">
-            <p className="text-base font-bold text-white">99%</p>
-            Uptime
-          </div>
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {workspaceStats.map((stat) => (
+            <div
+              className="min-w-0 rounded-[16px] border border-white/10 bg-white/6 px-2 py-2.5 text-center"
+              key={stat.label}
+            >
+              <p className="text-base font-bold leading-none text-white">{stat.value}</p>
+              <p className="mt-1 break-all text-[9px] font-semibold uppercase leading-[1.35] tracking-[0.12em] text-white/70">
+                {stat.label}
+              </p>
+            </div>
+          ))}
         </div>
         <Button className="mt-4 w-full" onClick={openBilling} variant="accent">
           Upgrade workspace
